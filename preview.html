@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Treffpunkt60+- – Modernes Redesign</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .preview-hero { background:
+      linear-gradient(90deg, rgba(229,229,229,.92) 0%, rgba(229,229,229,.72) 44%, rgba(183,8,127,.12) 75%),
+      url("preview-assets/hero.jpg") center 48% / cover no-repeat; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Treffpunkt60+- – Startseite">
+        <img class="headerlogo" src="preview-assets/logo.png" alt="Treffpunkt60+-">
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Menü öffnen" onclick="document.getElementById('preview-nav').classList.toggle('is-open')">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="preview-nav" class="main-nav" aria-label="Hauptnavigation">
+        <ul>
+          <li class="current-menu-item"><a href="#">Über uns</a></li>
+          <li><a href="#angebote">Angebote</a></li>
+          <li><a href="#">Impressum</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero preview-hero">
+      <div class="hero-content">
+        <p class="eyebrow">Gemeinschaft · Bewegung · Kultur</p>
+        <h1>Gemeinsam erleben.<br><em>Aktiv bleiben.</em></h1>
+        <p class="hero-lead">Treffpunkt60+- verbindet Menschen aus Weilstetten und Roßwangen – für gemeinsame Aktivitäten, neue Freundschaften und gute Ideen.</p>
+        <a class="button button-primary" href="#angebote">Unsere Angebote ansehen</a>
+      </div>
+    </section>
+
+    <div class="page-layout">
+      <article class="main-content">
+        <p class="eyebrow">Herzlich willkommen</p>
+        <h2>Miteinander – füreinander</h2>
+        <p>Im April 2015 haben wir alle Seniorinnen und Senioren von Weilstetten und Roßwangen eingeladen. Das Ziel war von Anfang an klar: kulturelle, gesellschaftliche, sportliche und soziale Kontakte aktiv zu pflegen.</p>
+        <p>Aus der Idee wurde eine lebendige Gemeinschaft. Unsere Gruppen treffen sich regelmäßig zu unterschiedlichsten Aktivitäten – und wir freuen uns über weitere Ideen.</p>
+        <h3 id="angebote">Unsere Angebote</h3>
+        <div class="preview-offers">
+          <div><strong>Bewegen</strong><p>Wandern, Radfahren und Gymnastik</p></div>
+          <div><strong>Erleben</strong><p>Ausflüge, Kultur und Reisen</p></div>
+          <div><strong>Gestalten</strong><p>Basteln, Kochen und Wissenswertes</p></div>
+        </div>
+      </article>
+
+      <aside class="agenda">
+        <h2>Agenda</h2>
+        <h3>APRIL 2026</h3>
+        <a class="agenda-item" href="#">
+          <time datetime="2026-04-07"><strong>07</strong><span>Apr</span></time>
+          <span>Treffen für alle<small>Dienstag, 14:30 Uhr</small></span>
+        </a>
+        <a class="agenda-item" href="#">
+          <time datetime="2026-04-15"><strong>15</strong><span>Apr</span></time>
+          <span>Wandergruppe<small>Mittwoch, 14:00 Uhr</small></span>
+        </a>
+        <h3>MAI 2026</h3>
+        <a class="agenda-item" href="#">
+          <time datetime="2026-05-06"><strong>06</strong><span>Mai</span></time>
+          <span>Kaffeeklatsch<small>Mittwoch, 15:00 Uhr</small></span>
+        </a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Treffpunkt60+-</strong>
+        <p>Gemeinsam aktiv in Weilstetten und Roßwangen.</p>
+      </div>
+      <ul class="footer-nav">
+        <li><a href="#">Über uns</a></li>
+        <li><a href="#angebote">Angebote</a></li>
+        <li><a href="#">Impressum</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

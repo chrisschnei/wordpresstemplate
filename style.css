@@ -3,5 +3,340 @@ Theme Name: Treffpunkt60+-
 Theme URI: https://treffpunkt60plusminus.de/
 Author: Treffpunkt60
 Author URI: http://treffpunkt60plusminus.de
-Version: 0.5
+Version: 0.6
 */
+
+:root {
+  --ink: #000;
+  --green: #b7087f;
+  --green-dark: #e5e5e5;
+  --gray: #e5e5e5;
+  --cream: #fff;
+  --paper: #fff;
+  --gold: #b7087f;
+  --coral: #b7087f;
+  --line: rgba(0, 0, 0, .12);
+  --muted: #000;
+  --white: #fff;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-size: 18px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 1000;
+  padding: 10px 16px;
+  background: var(--white);
+  color: var(--ink);
+}
+.skip-link:focus { top: 12px; }
+
+.site-header {
+  position: relative;
+  z-index: 20;
+  background: rgba(255, 255, 255, .97);
+  border-bottom: 1px solid rgba(0, 0, 0, .12);
+}
+.header-inner {
+  max-width: 1240px;
+  height: 96px;
+  margin: auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink) !important;
+  text-decoration: none !important;
+}
+.headerlogo { width: 210px !important; height: auto !important; }
+.brand-mark {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--white);
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+.brand-mark span { color: var(--gold); }
+.brand-name {
+  max-width: 130px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+.main-nav ul,
+.footer-nav {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.main-nav a {
+  display: block;
+  padding: 10px 14px;
+  color: var(--ink) !important;
+  font-weight: 700;
+  text-decoration: none !important;
+  border-radius: 999px;
+}
+.main-nav a:hover,
+.main-nav .current-menu-item a {
+  background: rgba(183, 8, 127, .10);
+  color: var(--green) !important;
+}
+.menu-toggle { display: none; }
+
+.hero {
+  min-height: 520px;
+  display: grid;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(229, 229, 229, .92) 0%, rgba(229, 229, 229, .72) 44%, rgba(183, 8, 127, .12) 75%),
+    url("https://treffpunkt60plusminus.de/wp-content/uploads/slider/cache/45577a7f928e72b2d7d1947cb63b9e41/IMG_0165.jpg") center 48% / cover no-repeat;
+}
+.hero-content {
+  width: min(1240px, 100%);
+  margin: auto;
+  padding: 70px 28px;
+  color: var(--ink);
+}
+.hero h1,
+.page-heading h1 {
+  margin: 8px 0 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(48px, 6vw, 82px);
+  line-height: .98;
+  letter-spacing: -3px;
+  color: inherit;
+}
+.hero h1 em { color: var(--ink); font-weight: 400; }
+.eyebrow {
+  margin: 0;
+  color: var(--coral);
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.hero .eyebrow { color: var(--ink); }
+.hero-lead {
+  max-width: 620px;
+  margin: 0 0 30px;
+  font-size: 20px;
+  line-height: 1.55;
+}
+.button {
+  display: inline-block;
+  min-height: 54px;
+  padding: 13px 22px;
+  border-radius: 6px;
+  font-weight: 800;
+  text-decoration: none !important;
+}
+.button-primary { background: var(--gold); color: var(--ink) !important; }
+.button-primary:hover { background: var(--gray); color: var(--ink) !important; }
+
+.page-layout {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 64px 28px 80px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  gap: 60px;
+}
+.page-layout-wide { grid-template-columns: 1fr; }
+.main-content,
+.agenda {
+  min-width: 0;
+}
+.main-content {
+  background: var(--paper);
+  padding: 44px 48px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, .12);
+}
+.main-content h2,
+.agenda h2,
+.group-date time {
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+.main-content h2 { font-size: 34px; }
+.main-content h3 { font-family: Georgia, serif; }
+.main-content a { color: var(--green-dark); text-decoration-thickness: 1px; }
+.main-content img { max-width: 100%; height: auto; border-radius: 8px; }
+.main-content hr { border: 0; border-top: 1px solid var(--line); }
+
+.agenda {
+  align-self: start;
+  position: sticky;
+  top: 24px;
+  background: var(--green-dark);
+  color: var(--ink);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .12);
+}
+.agenda h2 { margin: 0 0 22px; color: var(--ink); font-size: 30px; }
+.agenda h3 { margin: 18px 0 8px; color: var(--ink); font-size: 13px; letter-spacing: 1.5px; }
+.agenda-item {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 0;
+  color: var(--ink) !important;
+  border-top: 1px solid rgba(0,0,0,.12);
+  text-decoration: none !important;
+}
+.agenda-item:hover { background: rgba(0,0,0,.06); }
+.agenda-item time {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--ink);
+  line-height: 1;
+}
+.agenda-item time strong { font-size: 20px; }
+.agenda-item time span { margin-top: 4px; font-size: 11px; text-transform: uppercase; }
+.agenda-item > span { font-weight: 800; line-height: 1.25; }
+.agenda-item small { display: block; margin-top: 5px; color: var(--ink); font-size: 14px; font-weight: 400; }
+.agenda-empty { color: var(--ink); }
+.group-date {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(0,0,0,.12);
+}
+.group-date time { display: block; color: var(--ink); font-size: 14px; font-weight: 700; }
+.group-date p { margin: 8px 0 0; font-size: 16px; }
+
+.page-shell { min-height: 520px; background: var(--cream); }
+.page-heading {
+  max-width: 1240px;
+  margin: auto;
+  padding: 54px 28px 0;
+}
+.page-heading h1 { color: var(--ink); font-size: clamp(42px, 5vw, 64px); }
+
+.site-footer {
+  background: var(--gray);
+  color: var(--ink);
+}
+.footer-inner {
+  max-width: 1240px;
+  min-height: 180px;
+  margin: auto;
+  padding: 38px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+.footer-inner strong { color: var(--ink); }
+.footer-inner p { margin: 6px 0 0; color: var(--ink); }
+.footer-nav a { color: var(--ink) !important; }
+.footer-nav a:hover { color: var(--gold) !important; }
+
+.preview-offers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.preview-offers div {
+  padding: 18px;
+  border-radius: 8px;
+  background: rgba(183, 8, 127, .08);
+}
+.preview-offers div:nth-child(2) { background: #fff; border: 1px solid rgba(0, 0, 0, .12); }
+.preview-offers div:nth-child(3) { background: var(--gray); color: var(--ink); }
+.preview-offers p { margin: 5px 0 0; font-size: 15px; }
+
+@media (max-width: 900px) {
+  body { font-size: 17px; }
+  .header-inner { height: 82px; }
+  .headerlogo { width: 180px !important; }
+  .menu-toggle {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-content: center;
+    gap: 5px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--white);
+  }
+  .menu-toggle span:not(.sr-only) { width: 20px; height: 2px; background: var(--ink); }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 82px;
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 28px 20px;
+  }
+  .main-nav.is-open { display: block; }
+  .main-nav ul { flex-direction: column; }
+  .main-nav a { padding: 12px 8px; }
+  .hero { min-height: 480px; background-position: 62% center; }
+  .hero h1 { font-size: 52px; letter-spacing: -2px; }
+  .page-layout { grid-template-columns: 1fr; gap: 30px; }
+  .agenda { position: static; }
+}
+
+@media (max-width: 560px) {
+  .header-inner { height: 72px; padding: 0 18px; }
+  .headerlogo { width: 155px !important; }
+  .brand-mark { width: 48px; height: 48px; }
+  .brand-name { display: none; }
+  .main-nav { top: 72px; }
+  .hero { min-height: 520px; background:
+    linear-gradient(90deg, rgba(229,229,229,.88), rgba(183,8,127,.44)),
+    url("https://treffpunkt60plusminus.de/wp-content/uploads/slider/cache/45577a7f928e72b2d7d1947cb63b9e41/IMG_0165.jpg") 62% center / cover no-repeat; }
+  .hero-content { padding: 52px 20px; }
+  .hero h1 { font-size: 43px; }
+  .hero-lead { font-size: 18px; }
+  .page-layout { padding: 36px 18px 48px; }
+  .main-content { padding: 28px 22px; }
+  .agenda { padding: 24px 20px; }
+  .page-heading { padding: 38px 18px 0; }
+  .page-heading h1 { font-size: 42px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  .footer-nav { flex-wrap: wrap; }
+  .preview-offers { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

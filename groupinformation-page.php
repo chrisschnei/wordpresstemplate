@@ -11,15 +11,19 @@
 
 <?php get_header(); ?>
 
-  <div class="container">
-    <div class="jumbotron-right-group">
-       <?php while ( have_posts() ) : the_post(); ?>
+  <main id="main-content" class="page-shell">
+    <header class="page-heading">
+      <p class="eyebrow">Unsere Gruppe</p>
+      <h1><?php the_title(); ?></h1>
+    </header>
+    <div class="page-layout">
+      <article class="main-content">
+        <?php while ( have_posts() ) : the_post(); ?>
           <?php the_content(); ?>
-       <?php endwhile; ?>
-      </p>
-    </div>
-      <div class="rightsidebar">
-      <h3>Termine</h3>
+        <?php endwhile; ?>
+      </article>
+      <aside class="agenda">
+      <h2>Termine</h2>
     <?php
       setlocale(LC_TIME, "de_DE.UTF-8"); 
       $args = array(
@@ -34,7 +38,7 @@
       );  
       $posts_array = get_posts( $args );
       if(count($posts_array) == 0) {
-          echo "Es sind keine Termine geplant.";
+          echo '<p class="agenda-empty">Es sind keine Termine geplant.</p>';
       } else {
         include_once('inc/sortposts_helper.php');
         usort($posts_array, 'date_compare');
@@ -44,14 +48,16 @@
           $formattedMonth = date_format($date, "m");
           $formattedYear = date_format($date, "Y");
           $day = strftime('%a', mktime(0, 0, 0, $formattedMonth, $formattedDay, $formattedYear));
-          echo "<p>";
-          echo "<h4>".$day.', '.$formattedDay.'.'.$formattedMonth.'.'.$formattedYear."</h4>";
+          echo '<article class="group-date">';
+          echo '<time>'.$day.', '.$formattedDay.'.'.$formattedMonth.'.'.$formattedYear.'</time>';
           echo wpautop($singlepost->post_content);
-          echo "</p>";
+          echo '</article>';
         }
       }
     ?>
+      </aside>
     </div>
+  </main>
   </div>
 
 <?php get_footer(); ?>

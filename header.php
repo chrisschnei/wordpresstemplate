@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,9 +7,6 @@
     <meta name="description" content="<?php bloginfo('description'); ?>" />
     <meta name="author" content="">
     <link rel="icon" href=<?php echo esc_url( get_theme_mod( 'theme_favicon') ); ?>>
-
-    <link href=<?php print(get_template_directory_uri()  . "/css/bootstrap.css") ?> rel="stylesheet">
-    
 
     <title>
       <?php 
@@ -23,36 +20,28 @@
     <?php wp_head() ?>
   </head>
 
-  <body>
-    <nav class="navbar navbar-default navbar-fixed-top">
-      <div class="container">
-        <div class="navbar-header">
-          <button onclick="showHideMenu()" type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-            <span class="sr-only">Toggle navigation</span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
-        <a class="navbar-brand" href='<?php echo esc_url( home_url( '/' ) ); ?>' title='<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>' rel='home'>
-          <img class="headerlogo" src='<?php echo esc_url( get_theme_mod( 'theme_logo' ) ); ?>' alt='<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>'>
+  <body <?php body_class(); ?>>
+    <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" title="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>" rel="home">
+          <?php if ( get_theme_mod( 'theme_logo' ) ) : ?>
+            <img class="headerlogo" src="<?php echo esc_url( get_theme_mod( 'theme_logo' ) ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>">
+          <?php else : ?>
+            <span class="brand-mark" aria-hidden="true">60<span>+</span></span>
+            <span class="brand-name"><?php bloginfo('name'); ?></span>
+          <?php endif; ?>
         </a>
-        </div>
-        <div id="navbar" class="navbar-collapse collapse">
-            <ul class="nav navbar-nav">
-            <?php echo wp_nav_menu( array(
-                    'container'       => false,
-                    'echo'            => false,
-                    'items_wrap'      => '%3$s',
-                    'depth'           => '1'
-                )
-              ); 
-            ?>
-          </ul>
-        </div>
+        <button onclick="showHideMenu()" type="button" class="menu-toggle" aria-expanded="false" aria-controls="navbar">
+          <span class="sr-only">Menü öffnen</span>
+          <span></span><span></span><span></span>
+        </button>
+        <nav id="navbar" class="main-nav" aria-label="Hauptnavigation">
+          <?php wp_nav_menu( array(
+            'container' => false,
+            'items_wrap' => '<ul>%3$s</ul>',
+            'depth' => 1
+          ) ); ?>
+        </nav>
       </div>
-    </nav>
-    <?php if(!is_front_page()) {
-      echo '<h3 class="sitetitle"><div class="container"><div class="jumbotron-right-group-title">'. wp_title("", false) .'</div></div></h3>';
-    } else {
-	echo do_shortcode('[smartslider3 slider="2"]');
-    } ?>
+    </header>

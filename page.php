@@ -12,15 +12,24 @@
 
 <?php get_header(); ?>
 
-  <div class="container">
-    <div class="jumbotron-right">
+  <?php if (is_front_page()) : ?>
+  <main id="main-content" class="front-page">
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Gemeinschaft · Bewegung · Kultur</p>
+        <h1>Gemeinsam erleben.<br><em>Aktiv bleiben.</em></h1>
+        <p class="hero-lead">Treffpunkt60+- verbindet Menschen aus Weilstetten und Roßwangen – für gemeinsame Aktivitäten, neue Freundschaften und gute Ideen.</p>
+        <a class="button button-primary" href="<?php echo esc_url(home_url('/angebote')); ?>">Unsere Angebote ansehen</a>
+      </div>
+    </section>
+    <div class="page-layout">
+      <article class="main-content">
        <?php while ( have_posts() ) : the_post(); ?>
           <?php the_content(); ?>
        <?php endwhile; ?>
-      </p>
-    </div>
-    <div class="rightsidebar">
-    <h3>Agenda</h3>
+      </article>
+      <aside class="agenda">
+    <h2>Agenda</h2>
     <?php
       setlocale(LC_TIME, "de_DE.UTF-8");
       $args = array(
@@ -33,9 +42,8 @@
            )
       );
       $postsbymonth = get_posts($args);
-      echo "<p>";
       if (sizeof($postsbymonth) == 0) {
-         echo "Zur Zeit sind keine Termine geplant.";
+         echo '<p class="agenda-empty">Zur Zeit sind keine Termine geplant.</p>';
       } else {
          usort($postsbymonth, 'date_compare');
          $month = "";
@@ -50,20 +58,32 @@
            $day = strftime('%a', mktime(0, 0, 0, $formattedMonth, $formattedDay, $formattedYear));
            if(strcmp($monthHeading, $month) != 0) {
              $month = $monthHeading;
-             print('<h4>'.strtoupper($month).'</h4>');
+             print('<h3>'.strtoupper($month).'</h3>');
            }
+           echo '<a class="agenda-item" href="'.get_site_url()."/".$pageslink.'">';
+           echo '<time datetime="'.$formattedYear.'-'.$formattedMonth.'-'.$formattedDay.'"><strong>'.$formattedDay.'</strong><span>'.strftime('%b', mktime(0, 0, 0, $formattedMonth, 1, $formattedYear)).'</span></time>';
            if($categorytitle == "Treffen für alle") {
-             echo '<a href="'.get_site_url()."/".$pageslink.'" style="color:black">'.$day.', '.$formattedDay.'.'.$formattedMonth.'. - '.$categorytitle.'</a>';
+             echo '<span>'.$categorytitle.'<small>'.$day.', '.$formattedDay.'.'.$formattedMonth.'.</small></span>';
            } else {
-             echo '<a href="'.get_site_url()."/".$pageslink.'">'.$day.', '.$formattedDay.'.'.$formattedMonth.'. - '.$categorytitle.'</a>';
+             echo '<span>'.$categorytitle.'<small>'.$day.', '.$formattedDay.'.'.$formattedMonth.'.</small></span>';
            }
-           echo '<br>';
+           echo '</a>';
          }
-         echo '<br>';
       }
-      echo "</p>";
     ?>
-  </div>
-  </div>
+      </aside>
+    </div>
+  </main>
+  <?php else : ?>
+  <main id="main-content" class="page-shell">
+    <div class="page-layout">
+      <article class="main-content">
+        <?php while ( have_posts() ) : the_post(); ?>
+          <?php the_content(); ?>
+        <?php endwhile; ?>
+      </article>
+    </div>
+  </main>
+  <?php endif; ?>
 
 <?php get_footer(); ?>
