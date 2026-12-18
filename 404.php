@@ -1,7 +1,6 @@
 <?php
 /**
  * 404 error page for our theme.
- * Template Name: 404 error page
  *
  * @package Treffpunkt60plusminus
  * @subpackage Treffpunkt60plusminus
@@ -11,14 +10,15 @@
 
 <?php get_header(); ?>
 
-  <div class="container">
-    <div class="jumbotron">
-	<a HREF="javascript:goBack()"><h3>Zurück zur vorherigen Seite.</h3></a>
+  <main id="main-content" class="page-shell">
+    <div class="page-layout page-layout-wide">
+      <div class="main-content">
+        <h1><?php esc_html_e( 'Seite nicht gefunden', 'treffpunkt' ); ?></h1>
+        <p><?php esc_html_e( 'Die angeforderte Seite konnte nicht gefunden werden.', 'treffpunkt' ); ?></p>
+        <p><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Zur Startseite', 'treffpunkt' ); ?></a></p>
+        <?php get_search_form(); ?>
+      </div>
     </div>
-  </div>
+  </main>
 
 <?php get_footer(); ?>
-
-<script>
-function goBack() { window.history.back() }
-</script>

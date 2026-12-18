@@ -2,23 +2,16 @@
   <div class="footer-inner">
     <div>
       <strong>Treffpunkt60+-</strong>
-      <p>Gemeinsam aktiv in Weilstetten und Roßwangen.</p>
+      <p><?php esc_html_e( 'Gemeinsam aktiv in Weilstetten und Roßwangen.', 'treffpunkt' ); ?></p>
     </div>
     <?php wp_nav_menu( array(
       'container' => false,
+      'theme_location' => 'footer',
       'menu_class' => 'footer-nav',
       'depth' => 1
     ) ); ?>
   </div>
 </footer>
+<?php wp_footer(); ?>
 </body>
-<?php wp_footer() ?>
-<script>
-	function showHideMenu() {
-		var navbar = document.getElementById('navbar');
-		var button = document.querySelector('.menu-toggle');
-		var open = navbar.classList.toggle('is-open');
-		button.setAttribute('aria-expanded', open ? 'true' : 'false');
-	}
-</script>
 </html>

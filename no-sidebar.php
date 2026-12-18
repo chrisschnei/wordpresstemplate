@@ -12,6 +12,7 @@
 <?php get_header(); ?>
 
   <main id="main-content" class="page-shell">
+    <?php while ( have_posts() ) : the_post(); ?>
     <?php if(!is_front_page()) : ?>
       <header class="page-heading">
         <p class="eyebrow">Treffpunkt60+-</p>
@@ -20,11 +21,10 @@
     <?php endif; ?>
     <div class="page-layout page-layout-wide">
       <article class="main-content">
-        <?php while ( have_posts() ) : the_post(); ?>
-          <?php the_content(); ?>
-        <?php endwhile; ?>
+        <?php the_content(); ?>
       </article>
     </div>
+    <?php endwhile; ?>
   </main>
 
 <?php get_footer(); ?>
