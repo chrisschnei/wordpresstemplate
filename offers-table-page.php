@@ -33,30 +33,14 @@ get_header();
 				}
 
 				if ( $offers ) :
-					$total_offers = count( $offers );
-					$column_count = (int) ceil( $total_offers / 3 );
-					$offers_per_row = intdiv( $total_offers, 3 );
-					$extra_offers = $total_offers % 3;
 					?>
-					<table class="offers-table">
-						<caption class="sr-only"><?php esc_html_e( 'Unsere Angebote', 'treffpunkt' ); ?></caption>
-						<tbody>
-							<?php for ( $row = 0; $row < 3; $row++ ) :
-								$row_start = $row * $offers_per_row + min( $row, $extra_offers );
-								$row_count = $offers_per_row + ( $row < $extra_offers ? 1 : 0 );
-								?>
-								<tr>
-									<?php for ( $column = 0; $column < $column_count; $column++ ) : ?>
-										<?php if ( $column < $row_count ) : ?>
-											<td><?php echo wp_kses_post( do_shortcode( $offers[ $row_start + $column ] ) ); ?></td>
-										<?php else : ?>
-											<td class="offers-table-empty" aria-hidden="true"></td>
-										<?php endif; ?>
-									<?php endfor; ?>
-								</tr>
-							<?php endfor; ?>
-						</tbody>
-					</table>
+					<div class="offers-grid" aria-label="<?php esc_attr_e( 'Unsere Angebote', 'treffpunkt' ); ?>">
+						<?php foreach ( $offers as $offer ) : ?>
+							<div class="offer-card">
+								<?php echo wp_kses_post( do_shortcode( $offer ) ); ?>
+							</div>
+						<?php endforeach; ?>
+					</div>
 				<?php else : ?>
 					<?php the_content(); ?>
 				<?php endif; ?>

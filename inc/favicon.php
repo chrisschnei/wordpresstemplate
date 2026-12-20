@@ -9,7 +9,9 @@ function theme_favicon_customizer( $wp_customize ) {
 		) 
 	);
 
-	$wp_customize->add_setting( 'theme_favicon' );
+	$wp_customize->add_setting( 'theme_favicon', array(
+		'sanitize_callback' => 'esc_url_raw',
+	) );
 
 
 	$wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'theme_favicon', array(

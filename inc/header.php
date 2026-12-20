@@ -9,7 +9,9 @@ function theme_logo_customizer( $wp_customize ) {
 		) 
 	);
 
-	$wp_customize->add_setting( 'theme_logo' );
+	$wp_customize->add_setting( 'theme_logo', array(
+		'sanitize_callback' => 'esc_url_raw',
+	) );
 
 
 	$wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'theme_logo', array(

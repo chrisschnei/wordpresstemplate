@@ -35,46 +35,10 @@ echo do_shortcode('[smartslider3 slider="' . $hero_slider_id . '"]');
        <?php endwhile; ?>
       </article>
       <aside class="agenda">
-    <h2><?php esc_html_e( 'Agenda', 'treffpunkt' ); ?></h2>
-    <?php
-      $events = treffpunkt_get_events();
-      if ( ! $events ) {
-         echo '<p class="agenda-empty">' . esc_html__( 'Zur Zeit sind keine Termine geplant.', 'treffpunkt' ) . '</p>';
-      } else {
-         $month = '';
-         foreach ( $events as $event ) {
-           $date = get_post_datetime( $event );
-           if ( ! $date ) {
-             error_log( 'Treffpunkt: invalid event date for post ' . $event->ID );
-             continue;
-           }
-           $timestamp = $date->getTimestamp();
-           $month_key = wp_date( 'Y-m', $timestamp );
-           if ( $month_key !== $month ) {
-             $month = $month_key;
-             echo '<h3>' . esc_html( wp_date( 'F Y', $timestamp ) ) . '</h3>';
-           }
-           $categories = get_the_category( $event->ID );
-           if ( $categories ) {
-             $category = $categories[0];
-             $group_page = get_page_by_path( $category->slug );
-             $url = $group_page ? get_permalink( $group_page ) : get_category_link( $category->term_id );
-             $label = $category->name;
-           } else {
-             $url = '';
-             $label = get_the_title( $event );
-           }
-           if ( $url && ! is_wp_error( $url ) ) {
-             echo '<a class="agenda-item" href="' . esc_url( $url ) . '">';
-           } else {
-             echo '<div class="agenda-item">';
-           }
-           echo '<time datetime="' . esc_attr( wp_date( 'Y-m-d', $timestamp ) ) . '"><strong>' . esc_html( wp_date( 'd', $timestamp ) ) . '</strong><span>' . esc_html( wp_date( 'M', $timestamp ) ) . '</span></time>';
-           echo '<span>' . esc_html( $label ) . '<small>' . esc_html( wp_date( 'D, d.m.', $timestamp ) ) . '</small></span>';
-           echo $url && ! is_wp_error( $url ) ? '</a>' : '</div>';
-         }
-      }
-    ?>
+        <?php get_template_part( 'template-parts/agenda', null, array(
+          'events' => treffpunkt_get_events(),
+          'variant' => 'front',
+        ) ); ?>
       </aside>
     </div>
   </main>

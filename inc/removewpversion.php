@@ -1,7 +1,7 @@
 <?php
 
 function remove_wpversion() {
-	return ;
+	return '';
 }
 add_filter('the_generator', 'remove_wpversion');
 

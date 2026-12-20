@@ -22,26 +22,13 @@
         <?php the_content(); ?>
       </article>
       <aside class="agenda">
-      <h2><?php esc_html_e( 'Termine', 'treffpunkt' ); ?></h2>
-    <?php
-      $categories = get_the_category();
-      $events = $categories ? treffpunkt_get_events( $categories[0]->term_id ) : array();
-      if ( ! $events ) {
-          echo '<p class="agenda-empty">' . esc_html__( 'Es sind keine Termine geplant.', 'treffpunkt' ) . '</p>';
-      } else {
-        foreach ( $events as $event ) {
-          $date = get_post_datetime( $event );
-          if ( ! $date ) {
-            error_log( 'Treffpunkt: invalid event date for post ' . $event->ID );
-            continue;
-          }
-          echo '<article class="group-date">';
-          echo '<time datetime="' . esc_attr( wp_date( 'Y-m-d', $date->getTimestamp() ) ) . '">' . esc_html( wp_date( 'D, d.m.Y', $date->getTimestamp() ) ) . '</time>';
-          echo wp_kses_post( wpautop( $event->post_content ) );
-          echo '</article>';
-        }
-      }
-    ?>
+        <?php
+        $categories = get_the_category();
+        get_template_part( 'template-parts/agenda', null, array(
+          'events' => $categories ? treffpunkt_get_events( $categories[0]->term_id ) : array(),
+          'variant' => 'group',
+        ) );
+        ?>
       </aside>
     </div>
     <?php endwhile; ?>
