@@ -70,6 +70,17 @@ function treffpunkt_customize_hero( $wp_customize ) {
         'section' => 'treffpunkt_hero',
         'label' => __( 'Hintergrundbild', 'treffpunkt' ),
     ) ) );
+    $wp_customize->add_setting( 'hero_slider_id', array(
+        'default' => 0,
+        'sanitize_callback' => 'absint',
+    ) );
+    $wp_customize->add_control( 'hero_slider_id', array(
+        'section' => 'treffpunkt_hero',
+        'label' => __( 'Smart Slider ID', 'treffpunkt' ),
+        'description' => __( 'Ersetzt das Banner durch den ausgewählten Smart Slider. Leer oder 0 zeigt das bisherige Banner.', 'treffpunkt' ),
+        'type' => 'number',
+        'input_attrs' => array( 'min' => 0, 'step' => 1 ),
+    ) );
 }
 add_action( 'customize_register', 'treffpunkt_customize_hero' );
 

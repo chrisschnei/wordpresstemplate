@@ -12,6 +12,12 @@
 
   <?php if (is_front_page()) : ?>
   <main id="main-content" class="front-page">
+    <?php $hero_slider_id = absint( get_theme_mod( 'hero_slider_id', 0 ) ); ?>
+    <?php if ( $hero_slider_id && shortcode_exists( 'smartslider3' ) ) : ?>
+       <?php
+echo do_shortcode('[smartslider3 slider="' . $hero_slider_id . '"]');
+?> 
+    <?php else : ?>
     <?php $hero_image = get_theme_mod( 'hero_image', 'https://treffpunkt60plusminus.de/wp-content/uploads/slider/cache/45577a7f928e72b2d7d1947cb63b9e41/IMG_0165.jpg' ); ?>
     <section class="hero" style="<?php echo esc_attr( '--hero-image: ' . ( $hero_image ? 'url(' . wp_json_encode( esc_url_raw( $hero_image ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . ')' : 'none' ) ); ?>">
       <div class="hero-content">
@@ -21,6 +27,7 @@
         <a class="button button-primary" href="<?php echo esc_url( get_theme_mod( 'hero_button_url', home_url( '/angebote' ) ) ); ?>"><?php echo esc_html( get_theme_mod( 'hero_button_text', __( 'Unsere Angebote ansehen', 'treffpunkt' ) ) ); ?></a>
       </div>
     </section>
+    <?php endif; ?>
     <div class="page-layout">
       <article class="main-content">
        <?php while ( have_posts() ) : the_post(); ?>
